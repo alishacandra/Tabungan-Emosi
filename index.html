@@ -59,27 +59,3 @@
 </footer>
 
 
-<script>
-const form = document.getElementById('emotionForm');
-const entries = document.getElementById('entries');
-const totalEl = document.getElementById('total');
-const liquid = document.getElementById('liquid');
-
-
-let total = 0;
-const GOAL = 100;
-
-
-function updateUI() {
-totalEl.textContent = `Saldo: ${total}`;
-const pct = Math.min(100, Math.round((total / GOAL) * 100));
-liquid.style.height = pct + '%';
-}
-
-
-form.addEventListener('submit', e => {
-e.preventDefault();
-const emotion = document.getElementById('emotion').value;
-const value = parseInt(document.getElementById('value').value, 10) || 0;
-if (value <= 0) return;
-
