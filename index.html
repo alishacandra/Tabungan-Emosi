@@ -1,0 +1,85 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tabungan Emosi</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Tabungan Emosi</h1>
+<p class="tagline">Kumpulkan momen—jaga hatimu, sedikit demi sedikit.</p>
+</header>
+
+
+<main class="container">
+<section class="jar-section">
+<div class="jar">
+<div class="liquid" id="liquid"></div>
+<div class="face">😊</div>
+</div>
+<div class="progress-info">
+<div class="amount" id="total">Saldo: 0</div>
+<div class="goal">Target: 100</div>
+</div>
+</section>
+
+
+<section class="form-section">
+<form id="emotionForm">
+<label for="emotion">Emosi</label>
+<select id="emotion">
+<option>Bahagia</option>
+<option>Syukur</option>
+<option>Tenang</option>
+<option>Bangga</option>
+<option>Lucu</option>
+</select>
+
+
+<label for="value">Nilai (1–25)</label>
+<input id="value" type="number" min="1" max="25" value="5" />
+
+
+<button type="submit" class="btn">Masukkan ke Tabungan</button>
+</form>
+
+
+<ul id="entries" class="entries">
+<!-- daftar entri muncul di sini -->
+</ul>
+</section>
+</main>
+
+
+<footer class="site-footer">
+<small>Tip: Catat hal kecil yang membuatmu lega. Ulangi — itu menabung emosi.</small>
+</footer>
+
+
+<script>
+const form = document.getElementById('emotionForm');
+const entries = document.getElementById('entries');
+const totalEl = document.getElementById('total');
+const liquid = document.getElementById('liquid');
+
+
+let total = 0;
+const GOAL = 100;
+
+
+function updateUI() {
+totalEl.textContent = `Saldo: ${total}`;
+const pct = Math.min(100, Math.round((total / GOAL) * 100));
+liquid.style.height = pct + '%';
+}
+
+
+form.addEventListener('submit', e => {
+e.preventDefault();
+const emotion = document.getElementById('emotion').value;
+const value = parseInt(document.getElementById('value').value, 10) || 0;
+if (value <= 0) return;
+
